@@ -1,23 +1,23 @@
 
 import { Component, EventEmitter, OnDestroy, OnInit, Output, signal } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
+import { MatButton } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
-import Quagga from '@ericblade/quagga2';
-
 
 
 @Component({
   selector: 'app-qr-scanner-quagga',
   templateUrl: './qr-scanner-quagga.component.html',
   styleUrls: ['./qr-scanner-quagga.component.scss'],
-  imports: [MatInputModule, MatButtonModule],
+  standalone: true,
+  imports: [MatInputModule, MatButton],
 })
 export class QrScannerQuaggaComponent implements OnInit, OnDestroy {
   @Output() scanned = new EventEmitter<string>();
   protected barcode = signal<string>("");
+  private quagga?: typeof import('@ericblade/quagga2').default;
 
   ngOnInit() {
-    Quagga.init({
+    this.quagga?.init({
       inputStream: {
         type: 'LiveStream',
         target: '#interactive',
@@ -41,16 +41,16 @@ export class QrScannerQuaggaComponent implements OnInit, OnDestroy {
       locate: true
     },
       err => {
-        Quagga.start();
+        this.quagga?.start();
       }),
 
-      Quagga.onDetected(result => {
+      this.quagga?.onDetected(result => {
         if(result.codeResult.code){
           this.barcode.set(result.codeResult.code);
         }
       });
 
-    Quagga.onProcessed(() => {
+    this.quagga?.onProcessed(() => {
       const video: HTMLVideoElement | null = document.querySelector('#interactive video');
       if (video) {
         video.style.width = '200px';
@@ -83,12 +83,12 @@ export class QrScannerQuaggaComponent implements OnInit, OnDestroy {
 
 
   ngOnDestroy() {
-    Quagga.stop();
-    Quagga.offDetected(() => { });
+    this.quagga?.stop();
+    this.quagga?.offDetected(() => { });
   }
 
   stopScan() {
-    Quagga.stop();
+    this.quagga?.stop();
     this.scanned.emit(this.barcode());
   }
 }
