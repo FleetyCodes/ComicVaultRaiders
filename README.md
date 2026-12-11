@@ -80,6 +80,14 @@ The following environment variables should be set before running the application
 | `GOOGLE_API_KEY` | API key for Google Books API |
 | `HTTPS_KEY` | Optional: password for SSL keystore if HTTPS is enabled |
 
+## Prerequisites
+1. Download and install your favourite IDEs (eg.: Intellij for backend, VS Code for FE)
+2. Download GIT (also GitHub Desktop if you like GUIs), nodeJs
+   2.1 Might setup policies (Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned)
+3. npm install
+4. npm.cmd install -g @angular/cli  
+
+
 ## How to Run Locally
 1. Clone the repository  
 2. Set up PostgreSQL database and configure environment variables or `.env` file  
