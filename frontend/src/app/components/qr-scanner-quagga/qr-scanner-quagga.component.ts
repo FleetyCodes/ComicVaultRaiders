@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+
 import { Component, EventEmitter, OnDestroy, OnInit, Output, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
@@ -10,7 +10,7 @@ import Quagga from '@ericblade/quagga2';
   selector: 'app-qr-scanner-quagga',
   templateUrl: './qr-scanner-quagga.component.html',
   styleUrls: ['./qr-scanner-quagga.component.scss'],
-  imports: [CommonModule, MatInputModule, MatButtonModule],
+  imports: [MatInputModule, MatButtonModule],
 })
 export class QrScannerQuaggaComponent implements OnInit, OnDestroy {
   @Output() scanned = new EventEmitter<string>();

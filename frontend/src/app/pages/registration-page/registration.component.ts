@@ -6,7 +6,7 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { MatIconModule } from "@angular/material/icon";
 import { Router } from '@angular/router';
 import { UserService } from '../../services/user.service';
-import { CommonModule } from '@angular/common';
+
 import { Subject, switchMap, interval, map, takeWhile, tap, finalize } from 'rxjs';
 
 @Component({
@@ -14,7 +14,7 @@ import { Subject, switchMap, interval, map, takeWhile, tap, finalize } from 'rxj
     standalone: true,
     templateUrl: './registration.component.html',
     styleUrls: ['./registration.component.scss'],
-    imports: [CommonModule, MatFormFieldModule, MatInputModule, MatButtonModule, FormsModule, MatIconModule],
+    imports: [MatFormFieldModule, MatInputModule, MatButtonModule, FormsModule, MatIconModule],
 })
 
 export class RegisterComponent {

@@ -2,7 +2,7 @@ import { Component, inject, Input, signal } from "@angular/core";
 import { Comic } from "../../models/comic";
 import { MatIconModule } from "@angular/material/icon";
 import { MatButtonModule } from "@angular/material/button";
-import { CommonModule } from "@angular/common";
+
 import { MatDialog } from "@angular/material/dialog";
 import { addComicComponent } from "../add-comic-dialog/add-comic.component";
 import { AppComponent } from "../../pages/main-page/app.component";
@@ -12,7 +12,7 @@ import { ComicCreationStepEnum } from "../../models/comic.creation.step.enum";
   selector: 'app-comic',
   templateUrl: './comic-component.html',
   styleUrls: ['./comic-component.scss'],
-  imports: [MatIconModule, MatButtonModule, CommonModule]
+  imports: [MatIconModule, MatButtonModule]
 })
 export class ComicComponent {
 

@@ -4,11 +4,15 @@
       <div id="">
         <br />
         <h1 [ngClass]="[userComicService.getComicObjectCount() > 0 ? '' : 'your-comics-title'] ">{{
-          userComicService.getComicObjectCount() > 0 ? 'My Comics' : 'You haven\'t added any comics yet' }}</h1>
+        userComicService.getComicObjectCount() > 0 ? 'My Comics' : 'You haven\'t added any comics yet' }}</h1>
         <br />
-        <div *ngIf="userComicService.getComicsObjectWithCovers().length > 0" class="comics-container">
-          <app-user-comic *ngFor="let comic of userComicService.getComicsObjectWithCovers()" [userComic]="comic"></app-user-comic>
-        </div>
+        @if (userComicService.getComicsObjectWithCovers().length > 0) {
+          <div class="comics-container">
+            @for (comic of userComicService.getComicsObjectWithCovers(); track comic) {
+              <app-user-comic [userComic]="comic"></app-user-comic>
+            }
+          </div>
+        }
         <br />
 
         <div class="grid-div">
@@ -34,17 +38,21 @@
               <mat-form-field appearance="outline" class="filter-field">
                 <mat-label>Publisher</mat-label>
                 <mat-select formControlName="publisher" multiple>
-                  <mat-option *ngFor="let p of publishers" [value]="p">{{ p }}</mat-option>
+                  @for (p of publishers; track p) {
+                    <mat-option [value]="p">{{ p }}</mat-option>
+                  }
                 </mat-select>
               </mat-form-field>
 
               <mat-form-field appearance="outline" class="filter-field">
                 <mat-label>Format</mat-label>
                 <mat-select formControlName="format" multiple>
-                  <mat-option *ngFor="let format of comicFormats" [value]="format">{{ format }}</mat-option>
+                  @for (format of comicFormats; track format) {
+                    <mat-option [value]="format">{{ format }}</mat-option>
+                  }
                 </mat-select>
               </mat-form-field>
-              
+
               <button mat-raised-button id="clear-filter-btn" color="primary" (click)="resetFilters()">Clear Filters</button>
             </div>
           </div>
@@ -101,7 +109,7 @@
                 <th mat-header-cell *matHeaderCellDef mat-sort-header> My Panel Rate </th>
                 <td mat-cell *matCellDef="let row"> {{row.panelRate === 0 ? 'Not Rated Yet' : row.panelRate + '/5'}} </td>
               </ng-container>
-              
+
               <!-- Header and rows -->
               <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
               <tr mat-row *matRowDef="let row; columns: displayedColumns;" [attr.data-id]="row.id"></tr>
@@ -115,7 +123,7 @@
 
           <p>Search if you can find that the comic already added by someone. You can use a single keyword to find
             comics,
-            don't have to use the full title, and you can also search by the author:</p>
+          don't have to use the full title, and you can also search by the author:</p>
 
           <form>
             <mat-form-field>
@@ -125,10 +133,16 @@
 
             <button mat-raised-button color="primary" (click)="searchComics()">Search</button>
           </form>
-          <div *ngIf="searchedComics().length > 0" class="comics-container">
-            <app-comic *ngFor="let comic of searchedComics()" [comic]="comic"></app-comic>
-          </div>
-          <H4 id="err-msg" *ngIf="showNotFoundError()" [style.opacity]="opacity()" class="err-msg">{{searchErrMg()}}</H4>
+          @if (searchedComics().length > 0) {
+            <div class="comics-container">
+              @for (comic of searchedComics(); track comic) {
+                <app-comic [comic]="comic"></app-comic>
+              }
+            </div>
+          }
+          @if (showNotFoundError()) {
+            <H4 id="err-msg" [style.opacity]="opacity()" class="err-msg">{{searchErrMg()}}</H4>
+          }
 
           <p>If you can't find it, you can be the first who uploads this comic to the app, Woohoo! <br>For a bulk upload, please contact the admin.</p>
           <button mat-raised-button id="add-new-btn" color="primary" (click)="createComic()">Add New Comic</button>

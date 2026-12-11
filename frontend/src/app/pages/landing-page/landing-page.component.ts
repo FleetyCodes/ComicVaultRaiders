@@ -8,7 +8,7 @@ import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
 import {  MatDialogModule } from '@angular/material/dialog';
 import { RouterModule, } from '@angular/router';
-import { CommonModule } from '@angular/common';
+
 
 @Component({
   selector: 'landing-page',
@@ -25,9 +25,8 @@ import { CommonModule } from '@angular/common';
     MatFormFieldModule,
     MatInputModule,
     FormsModule,
-    CommonModule,
     RouterModule
-  ],
+],
   
 })
 

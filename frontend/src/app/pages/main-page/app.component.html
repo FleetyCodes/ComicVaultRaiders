@@ -1,61 +1,79 @@
 <main class="main">
   <div class="background-layer">
     <div class="nav" [ngClass]="[isLeftSideNav() ? 'left-side-nav' : '']">
-      <button *ngIf="isLeftSideNav()" id="position-left-button" mat-raised-button
+      @if (isLeftSideNav()) {
+        <button id="position-left-button" mat-raised-button
         color="primary" (click)="setLeftSideNav(false)"></button>
+      }
       <div [ngClass]="[!isLeftSideNav() ? 'menu-items' : '']">
         <button class="nav_button" mat-raised-button color="primary"
           [routerLink]="['/']">
           Main Page
         </button>
 
-        <button *ngIf="userService.isLoggedIn()" class="nav_button" mat-raised-button color="primary"
-          [routerLink]="['/my-comics']">
-          My Comics
-        </button>
+        @if (userService.isLoggedIn()) {
+          <button class="nav_button" mat-raised-button color="primary"
+            [routerLink]="['/my-comics']">
+            My Comics
+          </button>
+        }
 
-        <button *ngIf="userService.isLoggedIn()" class="nav_button" mat-raised-button color="primary"
-        [routerLink]="['/wishlist-page']">
-          Wishlist
-        </button>
+        @if (userService.isLoggedIn()) {
+          <button class="nav_button" mat-raised-button color="primary"
+            [routerLink]="['/wishlist-page']">
+            Wishlist
+          </button>
+        }
 
-        <button *ngIf="userService.isLoggedIn()" class="nav_button" mat-raised-button color="primary"
-          [routerLink]="['/app-work-in-progress']">
-          Friends
-        </button>
+        @if (userService.isLoggedIn()) {
+          <button class="nav_button" mat-raised-button color="primary"
+            [routerLink]="['/app-work-in-progress']">
+            Friends
+          </button>
+        }
 
         <button class="nav_button" class="nav_button" mat-raised-button color="primary"
           [routerLink]="['/how-to-use']">
           How to Use
         </button>
 
-        <button *ngIf="userService.isLoggedIn()" class="nav_button" mat-raised-button color="primary"
-          [routerLink]="['/settings']">
-          Settings
-        </button>
+        @if (userService.isLoggedIn()) {
+          <button class="nav_button" mat-raised-button color="primary"
+            [routerLink]="['/settings']">
+            Settings
+          </button>
+        }
 
-        <button *ngIf="userService.isLoggedIn()" class="nav_button" mat-raised-button color="primary" (click)="logout()">
-          Logout
-        </button>
+        @if (userService.isLoggedIn()) {
+          <button class="nav_button" mat-raised-button color="primary" (click)="logout()">
+            Logout
+          </button>
+        }
       </div>
       <div id="logged-in-user-counter">{{ userService.getLoggedInUserCounterMessage()}}</div>
 
-      <button *ngIf="!isLeftSideNav()" id="position-right-button" mat-raised-button
+      @if (!isLeftSideNav()) {
+        <button id="position-right-button" mat-raised-button
         color="primary" (click)="setLeftSideNav(true)"></button>
+      }
     </div>
- 
+
     <div class="main-content">
-      <div *ngIf="isOnMainPage()">
-        <h1 id="mainTitle">{{ welcomeTitleText()}}</h1>
-        <p>
-          Comic Vault Raiders - The website where you can catalog your books and
-          recommend them to your friends !
-        </p>
-      <div *ngIf="userService.isLoggedIn() && userService.isAdmin()">
-      <!--<div>-->
-        <app-chat-widget ></app-chat-widget>
-      </div>
-      </div>
+      @if (isOnMainPage()) {
+        <div>
+          <h1 id="mainTitle">{{ welcomeTitleText()}}</h1>
+          <p>
+            Comic Vault Raiders - The website where you can catalog your books and
+            recommend them to your friends !
+          </p>
+          @if (userService.isLoggedIn() && userService.isAdmin()) {
+            <div>
+              <!--<div>-->
+              <app-chat-widget ></app-chat-widget>
+            </div>
+          }
+        </div>
+      }
       <router-outlet></router-outlet>
     </div>
   </div>

@@ -11,9 +11,11 @@
       <mat-form-field class="username-field" appearance="fill">
         <mat-label>Username</mat-label>
         <input matInput name="username" ngModel required #usernameCtrl="ngModel" />
-        <mat-error *ngIf="usernameCtrl.invalid && usernameCtrl.touched">
-          Username is required
-        </mat-error>
+        @if (usernameCtrl.invalid && usernameCtrl.touched) {
+          <mat-error>
+            Username is required
+          </mat-error>
+        }
       </mat-form-field>
 
       <!--
@@ -26,28 +28,36 @@
           required
           email
           #emailCtrl="ngModel"
-        />
-        <mat-error *ngIf="emailCtrl.invalid && emailCtrl.touched">
-          <span *ngIf="emailCtrl.errors?.['required']">Email is required</span>
-          <span *ngIf="emailCtrl.errors?.['email']">Invalid email format</span>
-        </mat-error>
-      </mat-form-field>
-      -->
-      <div id="password-container">
-        <mat-form-field class="password-field" appearance="fill">
-          <mat-label>Password</mat-label>
-          <input matInput type="password" name="password" ngModel required minlength="8" #passCtrl="ngModel" />
-          <mat-error *ngIf="passCtrl.invalid && passCtrl.touched">
-            <span *ngIf="passCtrl.errors?.['required']">Password is required</span>
-            <span *ngIf="passCtrl.errors?.['minlength']">Password must be at least 8 characters</span>
+          />
+          <mat-error *ngIf="emailCtrl.invalid && emailCtrl.touched">
+            <span *ngIf="emailCtrl.errors?.['required']">Email is required</span>
+            <span *ngIf="emailCtrl.errors?.['email']">Invalid email format</span>
           </mat-error>
         </mat-form-field>
+        -->
+        <div id="password-container">
+          <mat-form-field class="password-field" appearance="fill">
+            <mat-label>Password</mat-label>
+            <input matInput type="password" name="password" ngModel required minlength="8" #passCtrl="ngModel" />
+            @if (passCtrl.invalid && passCtrl.touched) {
+              <mat-error>
+                @if (passCtrl.errors?.['required']) {
+                  <span>Password is required</span>
+                }
+                @if (passCtrl.errors?.['minlength']) {
+                  <span>Password must be at least 8 characters</span>
+                }
+              </mat-error>
+            }
+          </mat-form-field>
 
-        <button id="reg-button" mat-raised-button color="primary" type="submit" [disabled]="registerForm.invalid">
-          Register
-        </button>
-      </div>
-    </form>
-    <H3 id="err-msg" *ngIf="showUserAlreadyExistError()" [style.opacity]="opacity()" class="err-msg">{{errMg()}}</H3>
-  </div>
-</main>
+          <button id="reg-button" mat-raised-button color="primary" type="submit" [disabled]="registerForm.invalid">
+            Register
+          </button>
+        </div>
+      </form>
+      @if (showUserAlreadyExistError()) {
+        <H3 id="err-msg" [style.opacity]="opacity()" class="err-msg">{{errMg()}}</H3>
+      }
+    </div>
+  </main>

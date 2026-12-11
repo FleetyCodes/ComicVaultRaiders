@@ -1,13 +1,13 @@
 import { Component, signal, ViewChild, ElementRef, effect, DestroyRef, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
+
 import { ChatService } from '../../services/chat.service';
 
 
 @Component({
   selector: 'app-chat-widget',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [FormsModule],
   templateUrl: './chat-widget.component.html',
   styleUrl: './chat-widget.component.scss',
 })

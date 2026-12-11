@@ -8,7 +8,7 @@ import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
 import {  MatDialogModule } from '@angular/material/dialog';
 import { RouterModule } from '@angular/router';
-import { CommonModule } from '@angular/common';
+
 import { IdleService } from '../../services/idle.service';
 
 @Component({
@@ -26,9 +26,8 @@ import { IdleService } from '../../services/idle.service';
     MatFormFieldModule,
     MatInputModule,
     FormsModule,
-    CommonModule,
     RouterModule
-  ],
+],
   
 })
 

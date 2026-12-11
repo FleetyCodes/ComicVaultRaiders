@@ -47,7 +47,7 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--mdc-protected-button-container-color, var(--mat-sys-surface));
+  background: var(--mat-button-protected-container-color, var(--mat-sys-surface));
   border-radius: 12px;
 }
 

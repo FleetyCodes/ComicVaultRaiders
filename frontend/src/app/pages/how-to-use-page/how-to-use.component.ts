@@ -1,4 +1,4 @@
-import { CommonModule } from "@angular/common";
+
 import { Component } from "@angular/core";
 
 @Component({
@@ -6,7 +6,7 @@ import { Component } from "@angular/core";
     standalone: true,
     templateUrl: './how-to-use.component.html',
     styleUrls: ['./how-to-use.component.scss'],
-    imports: [CommonModule],
+    imports: [],
 })
 
 export class HowToUseComponent {}

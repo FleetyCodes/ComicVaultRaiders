@@ -5,7 +5,7 @@ import { LoginRequest, UserService } from '../../services/user.service';
 import { IdleService } from '../../services/idle.service';
 import { Router } from '@angular/router';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule, NgForm } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -18,7 +18,7 @@ import { basicDialog } from '../basic-dialog/basic-dialog';
   standalone: true,
   templateUrl: './login-dialog.html',
   styleUrls: ['./login-dialog.scss'],
-  imports: [CommonModule, MatButtonModule, MatProgressSpinnerModule, MatFormFieldModule, MatInputModule, FormsModule, MatIconModule]
+  imports: [MatButtonModule, MatProgressSpinnerModule, MatFormFieldModule, MatInputModule, FormsModule, MatIconModule]
 })
 export class loginDialog {
 

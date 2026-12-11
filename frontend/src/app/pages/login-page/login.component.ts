@@ -6,7 +6,7 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { MatIconModule } from "@angular/material/icon";
 import { Router } from '@angular/router';
 import { LoginRequest, UserService } from '../../services/user.service';
-import { CommonModule } from '@angular/common';
+
 import { MatDialog } from '@angular/material/dialog';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { IdleService } from '../../services/idle.service';
@@ -17,7 +17,7 @@ import { basicDialog } from '../../components/basic-dialog/basic-dialog';
     standalone: true,
     templateUrl: './login.component.html',
     styleUrls: ['./login.component.scss'],
-    imports: [CommonModule, MatFormFieldModule, MatInputModule, MatButtonModule, FormsModule, MatIconModule, MatProgressSpinnerModule],
+    imports: [MatFormFieldModule, MatInputModule, MatButtonModule, FormsModule, MatIconModule, MatProgressSpinnerModule],
 })
 
 export class LoginComponent {

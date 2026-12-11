@@ -1,7 +1,7 @@
 import { Component, computed, Inject, OnInit, signal } from "@angular/core";
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
-import { CommonModule } from "@angular/common";
+
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from "@angular/forms";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatIconModule } from "@angular/material/icon";
@@ -22,7 +22,7 @@ import { Subject, switchMap, interval, map, takeWhile, tap, finalize } from "rxj
   standalone: true,
   templateUrl: './add-comic.component.html',
   styleUrls: ['./add-comic.component.scss'],
-  imports: [ReactiveFormsModule, CommonModule, MatFormFieldModule, MatInputModule, MatButtonModule, FormsModule, MatIconModule, MatSelectModule, QrScannerQuaggaComponent, MatProgressSpinnerModule]
+  imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, FormsModule, MatIconModule, MatSelectModule, QrScannerQuaggaComponent, MatProgressSpinnerModule]
 })
 export class addComicComponent implements OnInit {
 

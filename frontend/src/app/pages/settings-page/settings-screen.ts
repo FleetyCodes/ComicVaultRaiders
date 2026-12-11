@@ -1,7 +1,7 @@
 import { Component, OnInit, signal } from "@angular/core";
 import { UserService } from "../../services/user.service";
 import { JWT_OPTIONS, JwtHelperService } from '@auth0/angular-jwt';
-import { CommonModule } from "@angular/common";
+
 import { FormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatFormFieldModule } from "@angular/material/form-field";
@@ -17,11 +17,7 @@ import { Subject, switchMap, interval, map, takeWhile, tap, finalize } from "rxj
     standalone: true,
     templateUrl: './settings-screen.html',
     styleUrls: ['./settings-screen.scss'],
-    imports: [FormsModule, MatFormFieldModule, MatInputModule,
-        CommonModule,
-        RouterModule, MatButtonModule,
-        MatFormFieldModule, MatInputModule, MatSelectModule,
-        MatProgressSpinnerModule],
+    imports: [FormsModule, MatFormFieldModule, MatInputModule, RouterModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatProgressSpinnerModule],
     providers: [
         { provide: JWT_OPTIONS, useValue: {} },
         JwtHelperService

@@ -1,35 +1,47 @@
 <main class="main">
   <div class="content">
-    <div class="panel-header" *ngIf="!isLoading()">
-      <button mat-icon-button id="back-button" (click)="goBack()">
-        <mat-icon>arrow_back</mat-icon>
-      </button>
-      <h2 class="title">Login</h2>
-    </div>
-    <form #loginForm="ngForm" id="login-form" (ngSubmit)="onSubmit(loginForm)" novalidate *ngIf="!isLoading()">
-      <mat-form-field class="username-field" appearance="fill">
-        <mat-label>Username</mat-label>
-        <input matInput name="username" ngModel required #usernameCtrl="ngModel" />
-        <mat-error *ngIf="usernameCtrl.invalid && usernameCtrl.touched">
-          Username is required
-        </mat-error>
-      </mat-form-field>
-
-      <div id="password-container">
-        <mat-form-field class="password-field" appearance="fill">
-          <mat-label>Password</mat-label>
-          <input matInput type="password" name="password" ngModel required minlength="8" #passCtrl="ngModel" />
-          <mat-error *ngIf="passCtrl.invalid && passCtrl.touched">
-            <span *ngIf="passCtrl.errors?.['required']">Password is required</span>
-            <span *ngIf="passCtrl.errors?.['minlength']">Password must be at least 8 characters</span>
-          </mat-error>
-        </mat-form-field>
-
-        <button id="login-button" mat-raised-button color="primary" type="submit" [disabled]="loginForm.invalid">
-          Login
+    @if (!isLoading()) {
+      <div class="panel-header">
+        <button mat-icon-button id="back-button" (click)="goBack()">
+          <mat-icon>arrow_back</mat-icon>
         </button>
+        <h2 class="title">Login</h2>
       </div>
-    </form>
-    <div id="spinner-div" *ngIf="isLoading()"><mat-spinner></mat-spinner></div>
+    }
+    @if (!isLoading()) {
+      <form #loginForm="ngForm" id="login-form" (ngSubmit)="onSubmit(loginForm)" novalidate>
+        <mat-form-field class="username-field" appearance="fill">
+          <mat-label>Username</mat-label>
+          <input matInput name="username" ngModel required #usernameCtrl="ngModel" />
+          @if (usernameCtrl.invalid && usernameCtrl.touched) {
+            <mat-error>
+              Username is required
+            </mat-error>
+          }
+        </mat-form-field>
+        <div id="password-container">
+          <mat-form-field class="password-field" appearance="fill">
+            <mat-label>Password</mat-label>
+            <input matInput type="password" name="password" ngModel required minlength="8" #passCtrl="ngModel" />
+            @if (passCtrl.invalid && passCtrl.touched) {
+              <mat-error>
+                @if (passCtrl.errors?.['required']) {
+                  <span>Password is required</span>
+                }
+                @if (passCtrl.errors?.['minlength']) {
+                  <span>Password must be at least 8 characters</span>
+                }
+              </mat-error>
+            }
+          </mat-form-field>
+          <button id="login-button" mat-raised-button color="primary" type="submit" [disabled]="loginForm.invalid">
+            Login
+          </button>
+        </div>
+      </form>
+    }
+    @if (isLoading()) {
+      <div id="spinner-div"><mat-spinner></mat-spinner></div>
+    }
   </div>
 </main>

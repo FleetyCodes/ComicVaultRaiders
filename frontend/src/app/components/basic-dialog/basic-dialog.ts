@@ -1,14 +1,14 @@
 import { Component, Inject, Input, signal } from "@angular/core";
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
-import { CommonModule } from "@angular/common";
+
 
 @Component({
   selector: 'basic-dialog',
   standalone: true,
   templateUrl: './basic-dialog.html',
   styleUrls: ['./basic-dialog.scss'],
-  imports: [MatButtonModule, CommonModule]
+  imports: [MatButtonModule]
 })
 export class basicDialog {
 
