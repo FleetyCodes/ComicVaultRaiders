@@ -23,10 +23,14 @@ export class QrScannerQuaggaComponent implements OnInit, OnDestroy {
         target: '#interactive',
         constraints: {
           facingMode: 'environment',
-          width: { ideal: 1280 },
-          height: { ideal: 720 },
+          width: { ideal: 1920 },
+          height: { ideal: 1080 },
         }
       },
+      locator: { 
+        patchSize: 'small', 
+        halfSample: false 
+        },
       decoder: {
         readers: [
           'code_128_reader',

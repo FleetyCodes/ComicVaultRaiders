@@ -24,7 +24,7 @@
     "@angular/router": "^19.2.18",
     "@angular/ssr": "^19.2.11",
     "@auth0/angular-jwt": "^5.2.0",
-    "@ericblade/quagga2": "^1.10.2",
+    "@ericblade/quagga2": "^1.14.1",
     "@ng-idle/core": "^16.0.0",
     "@ng-idle/keepalive": "^16.0.0",
     "express": "^4.18.2",
@@ -34,7 +34,6 @@
     "ndarray-pixels": "5.0.1",
     "ngx-cookie-service": "^19.1.2",
     "ngx-webstorage": "^19.0.1",
-    "quagga": "^0.6.16",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"
