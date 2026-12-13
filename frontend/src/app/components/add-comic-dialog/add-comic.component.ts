@@ -1,4 +1,4 @@
-import { Component, computed, Inject, OnInit, signal } from "@angular/core";
+import { Component, computed, inject, Inject, OnInit, PLATFORM_ID, signal } from "@angular/core";
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 
@@ -13,16 +13,17 @@ import { ComicPublishersEnum } from "../../models/comic.publishers.enum";
 import { ComicFormatsEnum } from "../../models/comic.formats.enum";
 import { MatSelectModule } from '@angular/material/select';
 import { ComicCreationStepEnum } from "../../models/comic.creation.step.enum";
-import { QrScannerQuaggaComponent } from "../qr-scanner-quagga/qr-scanner-quagga.component";
 import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
 import { Subject, switchMap, interval, map, takeWhile, tap, finalize } from "rxjs";
+import { QrScannerComponent } from "../qr-scanner/qr-scanner.component";
+import { isPlatformBrowser } from "@angular/common";
 
 @Component({
   selector: 'setup-wizard',
   standalone: true,
   templateUrl: './add-comic.component.html',
   styleUrls: ['./add-comic.component.scss'],
-  imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, FormsModule, MatIconModule, MatSelectModule, QrScannerQuaggaComponent, MatProgressSpinnerModule]
+  imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, FormsModule, MatIconModule, MatSelectModule, QrScannerComponent, MatProgressSpinnerModule, QrScannerComponent]
 })
 export class addComicComponent implements OnInit {
 
@@ -44,6 +45,7 @@ export class addComicComponent implements OnInit {
   protected showError = signal<boolean>(false);
   protected errMg = signal<string>("");
   protected opacity = signal<number>(0);
+  protected platformId = inject(PLATFORM_ID);
 
   protected isLoading = signal<boolean>(false);
   

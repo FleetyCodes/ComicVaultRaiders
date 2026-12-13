@@ -26,21 +26,20 @@
     <!-- scan comic -->
     @if (this.stepState() === ComicCreationStepEnum.BARCODE_SCAN_STEP) {
       <div id="step2-form">
+        <mat-form-field appearance="fill">
+          <mat-label>ISBN (Barcode number)</mat-label>
+          <input matInput type="text" value="{{this.scannedBarcode()}}" [(ngModel)]="manualBarcodeInput" />
+        </mat-form-field>
+        @if (showError()) {
+          <H3 id = "err-msg" [style.opacity]="opacity()" class="err-msg">{{errMg()}}</H3>
+        }
         @if (this.isMobile()) {
           <div>
             <p>Scan the barcode of the comic</p>
             <div id="add-comic-container">
             </div>
-            <app-qr-scanner-quagga (scanned)="onBarcodeScanned($event)"></app-qr-scanner-quagga>
+            <app-qr-scanner (scanned)="onBarcodeScanned($event)"></app-qr-scanner>
           </div>
-        }
-        <p>Enter barcode manually: </p>
-        <mat-form-field appearance="fill">
-          <mat-label>ISBN (Barcode number)</mat-label>
-          <input matInput type="text" [(ngModel)]="manualBarcodeInput" />
-        </mat-form-field>
-        @if (showError()) {
-          <H3 id = "err-msg" [style.opacity]="opacity()" class="err-msg">{{errMg()}}</H3>
         }
         <div mat-dialog-content id="btn-div">
           <button mat-button id="cancel-btn" (click)="setStepState(ComicCreationStepEnum.SCAN_OR_MANUAL_CREATE_DIALOG)">Back</button>

@@ -1,6 +1,6 @@
 #popup-window {
     width: 500px;
-    height: 432px;
+    //height: 550px;
     //display: grid;
     background-color: #040621;
     color: #e0e0e0;
@@ -53,6 +53,8 @@
     gap: 6px;
     padding-top: 20px;
     padding-bottom: 18px;
+    bottom: 10px;
+    position: inherit;
 }
 
 
