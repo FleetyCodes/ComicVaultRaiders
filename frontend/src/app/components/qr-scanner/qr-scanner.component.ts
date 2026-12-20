@@ -32,9 +32,7 @@ export class QrScannerComponent implements OnInit, OnDestroy {
     }
 
     try {
-      this.stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: 'environment' },
-      });
+      this.stream = await this.openBestBackCamera();
     } catch (e) {
       return;
     }
@@ -65,11 +63,11 @@ export class QrScannerComponent implements OnInit, OnDestroy {
   }
 
   stopScan() {
-    if(this.isScanningFrozen){
+    if (this.isScanningFrozen) {
       this.freezeScanBtnText.set('Freeze Scan');
       this.unfreezeScan();
       this.isScanningFrozen = false;
-    }else{
+    } else {
       this.freezeScanBtnText.set('Resume Scan');
       this.freezeScan();
       this.isScanningFrozen = true;
@@ -91,7 +89,29 @@ export class QrScannerComponent implements OnInit, OnDestroy {
     this.video?.pause();
   }
 
-  
+  private async openBestBackCamera(): Promise<MediaStream> {
+    let stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+    if (this.hasAutofocus(stream)) return stream;
+
+    const cams = (await navigator.mediaDevices.enumerateDevices())
+      .filter(d => d.kind === 'videoinput');
+
+    for (const cam of cams) {
+      stream.getTracks().forEach(t => t.stop());
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: { deviceId: { exact: cam.deviceId } },
+      });
+      const s = stream.getVideoTracks()[0].getSettings();
+      if (s.facingMode === 'environment' && this.hasAutofocus(stream)) return stream;
+    }
+    stream.getTracks().forEach(t => t.stop());
+    return navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+  }
+
+  private hasAutofocus(stream: MediaStream): boolean {
+    const caps = stream.getVideoTracks()[0].getCapabilities() as any;
+    return Array.isArray(caps.focusMode) && caps.focusMode.includes('continuous');
+  }
 
 
 }
