@@ -1,18 +1,11 @@
 package com.comicvaultraiders.comicvaultraiders.service;
 
-import com.comicvaultraiders.comicvaultraiders.dto.UserXComicsDto;
-import com.comicvaultraiders.comicvaultraiders.dto.filter.UserComicFilter;
 import com.comicvaultraiders.comicvaultraiders.entity.*;
 import com.comicvaultraiders.comicvaultraiders.exception.UserAlreadyExistsException;
 import com.comicvaultraiders.comicvaultraiders.repository.UserRepository;
 import com.comicvaultraiders.comicvaultraiders.repository.UserXComicsRepo;
-import com.comicvaultraiders.comicvaultraiders.specification.UserComicSpecs;
 import com.comicvaultraiders.comicvaultraiders.util.EncryptionUtil;
 import com.comicvaultraiders.comicvaultraiders.util.JwtUtil;
-import jakarta.persistence.EntityNotFoundException;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -34,14 +27,12 @@ public class UserService implements UserDetailsService {
 
     public UserService(UserRepository userRepository, UserXComicsRepo userXComicsRepo, AiRateLimitService aiRateLimitService, EncryptionUtil encryptionUtil, JwtUtil jwtUtils) {
         this.userRepository = userRepository;
-        this.userXComicsRepo = userXComicsRepo;
         this.aiRateLimitService = aiRateLimitService;
         this.encryptionUtil = encryptionUtil;
         this.jwtUtils = jwtUtils;
     }
 
     private final UserRepository userRepository;
-    private final UserXComicsRepo userXComicsRepo;
     private final AiRateLimitService aiRateLimitService;
     private final EncryptionUtil encryptionUtil;
     private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
@@ -133,55 +124,15 @@ public class UserService implements UserDetailsService {
         }
     }
 
-    public List<UserXComicsDto> getUserComics(Long userId) {
-        try{
-            User tmpUser = userRepository.findUserById(userId);
-            return tmpUser.getUserXComics().stream()
-                    .map(uxc -> new UserXComicsDto(uxc))
-                    .toList();
-        }catch(Exception e){
-            return null;
-        }
-    }
-
     public Long getUserId(String token) {
         jwtUtils.validateJwtToken(token);
          return jwtUtils.getUserIdFromToken(token);
-    }
-
-    @Transactional
-    public void removeUserComic(Long userXComicId) {
-        userXComicsRepo.deleteById(userXComicId);
-    }
-
-    @Transactional
-    public UserXComicsDto addUserComics(Long userId, Comic comic, UserXComics newComic) {
-        UserXComics userXComics = new UserXComics();
-        Optional<User> user = getUserById(userId);
-        if(user.isPresent()){
-            userXComics.setUser(user.get());
-        }else{
-            throw new EntityNotFoundException();
-        }
-        userXComics.setComic(comic);
-        userXComics.setArtRate(newComic.getArtRate()==null ? 0L : newComic.getArtRate());
-        userXComics.setPanelRate(newComic.getPanelRate()==null ? 0L : newComic.getPanelRate());
-        userXComics.setStoryRate(newComic.getStoryRate()==null ? 0L : newComic.getStoryRate());
-        userXComics.setWishlisted(newComic.getWishlisted()!=null && newComic.getWishlisted());
-        userXComics.setPositiveDescription(newComic.getPositiveDescription()==null ? "" : newComic.getPositiveDescription());
-        userXComics.setNegativeDescription(newComic.getNegativeDescription()==null ? "" : newComic.getNegativeDescription());
-        UserXComics saveUserComic = userXComicsRepo.save(userXComics);
-        return new UserXComicsDto(saveUserComic);
     }
 
     public Optional<User> getUserById(Long id) {
         return userRepository.findById(id);
     }
 
-    public Page<UserXComicsDto> getUserFilteredComics(UserComicFilter filter, Pageable pageable) {
-        Specification<UserXComics> spec = UserComicSpecs.withFilters(filter);
-        return  userXComicsRepo.findAll(spec, pageable).map(UserXComicsDto::new);
-    }
     public long getUserCountByLoginDateAfter(Long fromDay){
         ZonedDateTime dateAfter = ZonedDateTime.now(ZoneId.of("UTC")).minusDays(fromDay);
         return userRepository.countByLastLoginDateGreaterThan(dateAfter);

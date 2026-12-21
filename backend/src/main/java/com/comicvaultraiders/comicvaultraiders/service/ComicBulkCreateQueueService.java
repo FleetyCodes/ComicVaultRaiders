@@ -4,6 +4,7 @@ import com.comicvaultraiders.comicvaultraiders.entity.ComicBulkCreateQueue;
 import com.comicvaultraiders.comicvaultraiders.repository.ComicBulkCreateQueueRepo;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.data.domain.Sort;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,8 +30,16 @@ public class ComicBulkCreateQueueService {
     }
 
     @Transactional
-    public Optional<ComicBulkCreateQueue> putKeyWordInQueue(ComicBulkCreateQueue insertRow) {
-        return Optional.of(comicBulkCreateQueueRepo.save(insertRow));
+    public Integer putKeyWordInQueue(String scrapeKeyword) {
+        boolean isKeywordInQueue = isKeyWordInQueue(scrapeKeyword);
+        if(isKeywordInQueue){
+            return 0;
+        }
+        ComicBulkCreateQueue insertRow = new ComicBulkCreateQueue();
+        insertRow.setKeyword(scrapeKeyword);
+        insertRow.setStartIndex(1L);
+        comicBulkCreateQueueRepo.save(insertRow);
+        return 1;
     }
 
     @Transactional

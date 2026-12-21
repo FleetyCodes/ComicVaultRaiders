@@ -25,15 +25,7 @@ public class AdminController {
     @PostMapping("/scrapeComics")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Integer> scrapeComics(@Valid @RequestBody String scrapeKeyword) {
-        boolean isKeywordInQueue = comicBulkCreateQueueService.isKeyWordInQueue(scrapeKeyword);
-        if(isKeywordInQueue){
-            return ResponseEntity.ok(0);
-        }else{
-            ComicBulkCreateQueue insertRow = new ComicBulkCreateQueue();
-            insertRow.setKeyword(scrapeKeyword);
-            insertRow.setStartIndex(1L);
-            comicBulkCreateQueueService.putKeyWordInQueue(insertRow);
-            return ResponseEntity.ok(1);
-        }
+        Integer response = comicBulkCreateQueueService.putKeyWordInQueue(scrapeKeyword);
+        return ResponseEntity.ok(response);
     }
 }

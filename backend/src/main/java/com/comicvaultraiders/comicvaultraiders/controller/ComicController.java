@@ -4,6 +4,7 @@ import com.comicvaultraiders.comicvaultraiders.entity.Comic;
 import com.comicvaultraiders.comicvaultraiders.dto.ComicDto;
 import com.comicvaultraiders.comicvaultraiders.service.ComicService;
 import com.comicvaultraiders.comicvaultraiders.integration.google.service.GoogleAPIService;
+import com.comicvaultraiders.comicvaultraiders.service.UserComicsService;
 import com.comicvaultraiders.comicvaultraiders.util.JwtUtil;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
@@ -23,11 +24,13 @@ public class ComicController {
 
     private final ComicService comicService;
     private final GoogleAPIService googleAPIService;
+    private final UserComicsService userComicsService;
     private final JwtUtil jwtUtils;
 
-    public ComicController(ComicService comicService, GoogleAPIService googleAPIService, JwtUtil jwtUtils) {
+    public ComicController(ComicService comicService, GoogleAPIService googleAPIService, UserComicsService userComicsService, JwtUtil jwtUtils) {
         this.comicService = comicService;
         this.googleAPIService = googleAPIService;
+        this.userComicsService = userComicsService;
         this.jwtUtils = jwtUtils;
     }
 
@@ -48,7 +51,8 @@ public class ComicController {
 
     @GetMapping("/exceptUser/")
     public ResponseEntity<?>  getAllComicsExcludeUsers(@RequestHeader("Authorization") String authHeader){
-        return ResponseEntity.ok(comicService.getAllComicsWithoutUsers(jwtUtils.getJwtFromHeader(authHeader)));
+        jwtUtils.validateJwtToken(jwtUtils.getJwtFromHeader(authHeader));
+        return ResponseEntity.ok(comicService.getAllComicsWithoutUser(jwtUtils.getUserIdFromToken(jwtUtils.getJwtFromHeader(authHeader))));
     }
 
     @PostMapping

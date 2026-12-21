@@ -16,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.ZonedDateTime;
 import java.util.*;
+import java.util.concurrent.ThreadLocalRandom;
 
 @Service
 public class ComicService {
@@ -78,11 +79,6 @@ public class ComicService {
         return comicRepository.findAll();
     }
 
-    public List<ComicDto> getAllComicsWithoutUsers(String token){
-        Long userId = userService.getUserId(token);
-        return comicRepository.getAllComicsWithoutUser(userId).stream().map(ComicDto::new).toList();
-    }
-
     public List<ComicDto> getAllComicsWithoutUser(Long userID){
         return comicRepository.getAllComicsWithoutUser(userID).stream().map(ComicDto::new).toList();
     }
@@ -96,4 +92,16 @@ public class ComicService {
     public List<Comic> getAllComicsWithCorruptedData(ZonedDateTime fromDate, ZonedDateTime toDate){
         return comicRepository.getAllComicsWithCorruptedData(fromDate, toDate);
     }
+
+    public List<Long> getAllComicIds(){
+        return comicRepository.findAllIds();
+    }
+
+    public ComicDto recommendRandomComic(){
+        List<Long> allComicId = getAllComicIds();
+        int randomNum = ThreadLocalRandom.current().nextInt(allComicId.size());
+        ComicDto retValue = new ComicDto(getComicById(allComicId.get(randomNum)).get());
+        return retValue;
+    }
+
 }

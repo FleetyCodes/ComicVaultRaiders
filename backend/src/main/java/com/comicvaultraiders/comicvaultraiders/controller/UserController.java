@@ -6,6 +6,7 @@ import com.comicvaultraiders.comicvaultraiders.entity.RefreshToken;
 import com.comicvaultraiders.comicvaultraiders.entity.User;
 import com.comicvaultraiders.comicvaultraiders.entity.UserXComics;
 import com.comicvaultraiders.comicvaultraiders.service.RefreshTokenService;
+import com.comicvaultraiders.comicvaultraiders.service.UserComicsService;
 import com.comicvaultraiders.comicvaultraiders.service.UserService;
 import com.comicvaultraiders.comicvaultraiders.util.JwtUtil;
 import jakarta.servlet.http.HttpServletResponse;
@@ -30,14 +31,15 @@ import java.util.Map;
 @RequestMapping("v1/user")
 public class UserController {
 
-    public UserController(UserService userService, RefreshTokenService refreshTokenService, JwtUtil jwtUtils) {
+    public UserController(UserService userService, UserComicsService userComicsService, RefreshTokenService refreshTokenService, JwtUtil jwtUtils) {
         this.userService = userService;
+        this.userComicsService = userComicsService;
         this.refreshTokenService = refreshTokenService;
         this.jwtUtils = jwtUtils;
     }
 
     private final UserService userService;
-
+    private final UserComicsService userComicsService;
     private final RefreshTokenService refreshTokenService;
     private final JwtUtil jwtUtils;
 
@@ -124,7 +126,7 @@ public class UserController {
 
     @GetMapping("/comics")
     public ResponseEntity<?> getUserComics(@RequestHeader("Authorization") String authHeader) {
-        return ResponseEntity.ok(userService.getUserComics(jwtUtils.getUserIdFromToken(jwtUtils.getJwtFromHeader(authHeader))));
+        return ResponseEntity.ok(userComicsService.getUserComics(jwtUtils.getUserIdFromToken(jwtUtils.getJwtFromHeader(authHeader))));
     }
 
     @GetMapping("/loggedIn/{fromDay}")
@@ -180,7 +182,7 @@ public class UserController {
 
         Pageable pageable = PageRequest.of(page, size, sortObj);
 
-        Page<UserXComicsDto> userComics = userService.getUserFilteredComics(
+        Page<UserXComicsDto> userComics = userComicsService.getUserFilteredComics(
                 filter,
                 pageable);
         return ResponseEntity.ok(userComics);
@@ -188,13 +190,13 @@ public class UserController {
 
     @DeleteMapping("/comics/{comicId}")
     public ResponseEntity<?> deleteUserComic(@PathVariable Long comicId){
-        userService.removeUserComic(comicId);
+        userComicsService.removeUserComic(comicId);
         return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/comic/{comicId}")
     public ResponseEntity<?> addComic(@RequestHeader("Authorization") String authHeader, @RequestBody UserXComics userComic){
-        return ResponseEntity.ok(userService.addUserComics(jwtUtils.getUserIdFromToken(jwtUtils.getJwtFromHeader(authHeader)),userComic.getComic(), userComic));
+        return ResponseEntity.ok(userComicsService.addUserComics(jwtUtils.getUserIdFromToken(jwtUtils.getJwtFromHeader(authHeader)),userComic.getComic(), userComic));
     }
 
 }

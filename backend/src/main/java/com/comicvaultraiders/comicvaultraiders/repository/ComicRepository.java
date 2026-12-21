@@ -22,4 +22,7 @@ public interface ComicRepository extends JpaRepository<Comic, Long> {
 
     @Query(name = "Comic.findCorruptDataComics")
     List<Comic> getAllComicsWithCorruptedData(@Param("fromDate") ZonedDateTime fromDate, @Param("toDate") ZonedDateTime toDate);
+
+    @Query("SELECT c.id FROM Comic c")
+    List<Long> findAllIds();
 }
